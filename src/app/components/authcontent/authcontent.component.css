@@ -1,0 +1,216 @@
+/* Backend Response Card CSS */
+
+/* Row and column layout */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.justify-content-md-center {
+  justify-content: center;
+}
+
+.col-4 {
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+/* Card styles */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 18rem; /* Fixed width as specified */
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Card body styles */
+.card-body,
+.class-body { /* Including both in case of typo */
+  flex: 1 1 auto;
+  padding: 1.5rem;
+}
+
+/* Card title */
+.card-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #212529;
+}
+
+/* Card text */
+.card-text {
+  margin-bottom: 1rem;
+  color: #6c757d;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* List styles */
+ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+li {
+  margin-bottom: 0.5rem;
+  color: #495057;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #f8f9fa;
+  transition: background-color 0.15s ease-in-out;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li:hover {
+  background-color: #f8f9fa;
+  padding-left: 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* Empty state styling */
+ul:empty::after {
+  content: "No data available";
+  color: #6c757d;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+  .col-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  
+  .card {
+    width: 100%;
+    max-width: 18rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .col-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .card {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 1rem;
+  }
+  
+  .card-body,
+  .class-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-title {
+    font-size: 1.1rem;
+  }
+  
+  .card-text {
+    font-size: 0.9rem;
+  }
+  
+  li {
+    font-size: 0.85rem;
+  }
+}
+
+/* Loading state */
+.card.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.card.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Scrollable content for long lists */
+ul {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar for webkit browsers */
+ul::-webkit-scrollbar {
+  width: 6px;
+}
+
+ul::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+ul::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Enhanced styling */
+.card {
+  overflow: hidden;
+}
+
+.card-title {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.card-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  border-radius: 1px;
+}
